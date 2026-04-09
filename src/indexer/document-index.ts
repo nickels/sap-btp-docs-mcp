@@ -18,8 +18,8 @@ export class DocumentIndex {
   async buildIndex(): Promise<void> {
     console.error('Building document index...');
 
-    // Find all markdown files
-    const pattern = path.join(this.docsRoot, '**/*.md');
+    // Find all markdown files (use forward slashes for glob compatibility on Windows)
+    const pattern = path.join(this.docsRoot, '**/*.md').split(path.sep).join('/');
     const files = await glob(pattern, {
       ignore: ['**/node_modules/**', '**/build/**']
     });
